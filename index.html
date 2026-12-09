@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[전시회 제목] | 사진 전시회</title>
+<meta name="description" content="[전시회 제목] — [기간], [장소]">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --bg: #f6f3ee;
+    --ink: #1c1b19;
+    --muted: #6b675f;
+    --line: #d9d3c8;
+    --accent: #b5502f;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+    word-break: keep-all;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* 상단 메뉴 */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(246, 243, 238, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+  nav .logo { font-weight: 700; letter-spacing: -0.02em; text-decoration: none; }
+  nav ul { display: flex; gap: 24px; list-style: none; font-size: 15px; }
+  nav ul a { text-decoration: none; color: var(--muted); }
+  nav ul a:hover { color: var(--ink); }
+
+  /* 메인 */
+  .hero { padding: 120px 0 100px; border-bottom: 1px solid var(--line); }
+  .hero .label {
+    display: inline-block; font-size: 14px; font-weight: 600;
+    color: var(--accent); letter-spacing: 0.08em; margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(40px, 8vw, 88px);
+    line-height: 1.1; letter-spacing: -0.04em; font-weight: 800;
+  }
+  .hero .sub { margin-top: 20px; font-size: clamp(17px, 2.4vw, 22px); color: var(--muted); }
+  .hero .meta {
+    margin-top: 48px; display: flex; flex-wrap: wrap; gap: 16px 48px;
+    font-size: 17px;
+  }
+  .hero .meta dt { font-size: 13px; color: var(--muted); }
+  .hero .meta dd { font-weight: 600; }
+  .btn {
+    display: inline-block; margin-top: 48px; padding: 14px 28px;
+    background: var(--ink); color: var(--bg); text-decoration: none;
+    border-radius: 999px; font-weight: 600;
+  }
+  .btn:hover { background: var(--accent); }
+
+  section { padding: 96px 0; border-bottom: 1px solid var(--line); }
+  section h2 {
+    font-size: 14px; font-weight: 600; letter-spacing: 0.08em;
+    color: var(--accent); margin-bottom: 24px;
+  }
+  .lead { font-size: clamp(20px, 2.8vw, 28px); line-height: 1.6; letter-spacing: -0.02em; max-width: 760px; }
+  .body { margin-top: 24px; color: var(--muted); max-width: 680px; }
+
+  /* 작품 */
+  .gallery {
+    display: grid; gap: 32px 24px;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+  .work .thumb {
+    aspect-ratio: 4 / 5; border-radius: 4px; overflow: hidden;
+    background: linear-gradient(135deg, #e4ddd1, #cfc6b7);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted); font-size: 14px;
+  }
+  .work .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .work h3 { margin-top: 14px; font-size: 18px; letter-spacing: -0.01em; }
+  .work p { font-size: 14px; color: var(--muted); }
+
+  /* 안내 */
+  .info { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+  .info div { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 24px; }
+  .info dt { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .info dd { font-weight: 600; }
+  .info dd small { display: block; font-weight: 400; color: var(--muted); margin-top: 4px; }
+
+  .map-link { margin-top: 32px; }
+  .map-link a { color: var(--accent); font-weight: 600; }
+
+  footer { padding: 48px 0 64px; font-size: 14px; color: var(--muted); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+
+  @media (max-width: 640px) {
+    nav ul { gap: 16px; font-size: 14px; }
+    .hero { padding: 80px 0 72px; }
+    section { padding: 72px 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">[전시회 제목]</a>
+    <ul>
+      <li><a href="#about">소개</a></li>
+      <li><a href="#works">작품</a></li>
+      <li><a href="#info">안내</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="label">PHOTOGRAPHY EXHIBITION 2026</span>
+    <h1>[전시회 제목]</h1>
+    <p class="sub">[부제 또는 한 줄 소개를 적어주세요]</p>
+    <dl class="meta">
+      <div><dt>기간</dt><dd>[2026.12.20 (토) – 12.31 (수)]</dd></div>
+      <div><dt>장소</dt><dd>[전시장 이름]</dd></div>
+      <div><dt>관람료</dt><dd>[무료]</dd></div>
+    </dl>
+    <a href="#info" class="btn">관람 안내 보기</a>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <h2>ABOUT</h2>
+    <p class="lead">[전시의 주제나 기획 의도를 한두 문장으로 적어주세요. 관람객이 가장 먼저 읽게 되는 문장입니다.]</p>
+    <p class="body">[참여 작가, 전시가 열리게 된 계기, 관람 포인트 등 조금 더 자세한 설명을 적어주세요. 필요 없으면 이 문단은 지워도 됩니다.]</p>
+  </div>
+</section>
+
+<section id="works">
+  <div class="wrap">
+    <h2>WORKS</h2>
+    <div class="gallery">
+      <!-- 작품 1개 = article 1개. images 폴더의 work1.jpg~work6.jpg는 임시 샘플 이미지입니다. 실제 사진으로 같은 이름으로 교체하세요. -->
+      <article class="work">
+        <div class="thumb"><img src="images/work1.jpg" alt="새벽의 능선" onerror="this.remove()"></div>
+        <h3>새벽의 능선</h3>
+        <p>[작가 이름] · 피그먼트 프린트, [크기], 2026</p>
+      </article>
+      <article class="work">
+        <div class="thumb"><img src="images/work2.jpg" alt="바다로 지는 해" onerror="this.remove()"></div>
+        <h3>바다로 지는 해</h3>
+        <p>[작가 이름] · 피그먼트 프린트, [크기], 2026</p>
+      </article>
+      <article class="work">
+        <div class="thumb"><img src="images/work3.jpg" alt="겨울 설산" onerror="this.remove()"></div>
+        <h3>겨울 설산</h3>
+        <p>[작가 이름] · 피그먼트 프린트, [크기], 2026</p>
+      </article>
+      <article class="work">
+        <div class="thumb"><img src="images/work4.jpg" alt="안개 숲" onerror="this.remove()"></div>
+        <h3>안개 숲</h3>
+        <p>[작가 이름] · 피그먼트 프린트, [크기], 2026</p>
+      </article>
+      <article class="work">
+        <div class="thumb"><img src="images/work5.jpg" alt="은하수 아래" onerror="this.remove()"></div>
+        <h3>은하수 아래</h3>
+        <p>[작가 이름] · 피그먼트 프린트, [크기], 2026</p>
+      </article>
+      <article class="work">
+        <div class="thumb"><img src="images/work6.jpg" alt="황금 들판의 나무" onerror="this.remove()"></div>
+        <h3>황금 들판의 나무</h3>
+        <p>[작가 이름] · 피그먼트 프린트, [크기], 2026</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="info">
+  <div class="wrap">
+    <h2>INFORMATION</h2>
+    <dl class="info">
+      <div><dt>기간</dt><dd>[2026.12.20 (토) – 12.31 (수)]<small>[오프닝: 12.20 (토) 오후 5시]</small></dd></div>
+      <div><dt>관람 시간</dt><dd>[오전 11시 – 오후 7시]<small>[입장 마감 오후 6시 30분 · 월요일 휴관]</small></dd></div>
+      <div><dt>장소</dt><dd>[전시장 이름]<small>[도로명 주소]</small></dd></div>
+      <div><dt>관람료</dt><dd>[무료]<small>[예약 없이 관람 가능]</small></dd></div>
+    </dl>
+    <p class="map-link"><a href="[네이버 지도 또는 카카오맵 링크]" target="_blank" rel="noopener">지도에서 위치 보기 →</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 [주최/작가 이름]</span>
+    <span>문의 [이메일 또는 인스타그램 @계정]</span>
+  </div>
+</footer>
+
+</body>
+</html>
